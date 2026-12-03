@@ -167,6 +167,59 @@ a {
   filter: drop-shadow(0 0 18px rgba(232, 168, 180, 0.14));
 }
 
+.corner-flower {
+  position: absolute;
+  display: none;
+  color: #e7bcc1;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 16px rgba(232, 168, 180, 0.2));
+  transform-origin: 50% 50%;
+  animation: flower-sway 13s ease-in-out infinite alternate;
+}
+
+.corner-flower svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.corner-flower__spin {
+  transform-origin: 60px 60px;
+  animation: flower-turn 72s linear infinite;
+}
+
+.corner-flower--top {
+  top: 86px;
+  right: -22px;
+  width: 128px;
+  height: 128px;
+}
+
+.corner-flower--bottom {
+  right: -10px;
+  bottom: 78px;
+  width: 82px;
+  height: 82px;
+  color: #c9d7be;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 14px rgba(169, 195, 160, 0.18));
+  animation-delay: -4.5s;
+  animation-duration: 17s;
+}
+
+.corner-flower--left {
+  top: 168px;
+  left: -18px;
+  width: 76px;
+  height: 76px;
+  color: #d9c08c;
+  opacity: 0.62;
+  filter: drop-shadow(0 0 14px rgba(217, 192, 140, 0.18));
+  animation-delay: -2.8s;
+  animation-duration: 15s;
+}
+
 .noise {
   position: absolute;
   inset: 0;
@@ -530,6 +583,24 @@ a {
   }
 }
 
+@keyframes flower-sway {
+  from {
+    transform: rotate(-6deg) scale(0.98);
+  }
+  to {
+    transform: rotate(6deg) scale(1.02);
+  }
+}
+
+@keyframes flower-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
@@ -547,7 +618,24 @@ a {
   }
 
   .botanical {
+    display: block;
+  }
+
+  .botanical--left {
+    bottom: -2vh;
+    left: -58px;
+    width: 176px;
+    height: 44vh;
+    max-height: none;
+    opacity: 0.42;
+  }
+
+  .botanical--right {
     display: none;
+  }
+
+  .corner-flower {
+    display: block;
   }
 
   .brand__mark {
