@@ -21,6 +21,8 @@
     let dpr = 1;
     let raf = 0;
     let lastTime = 0;
+    let comets = [];
+    let cometTimer = 2.5;
 
     // Sprite de brillo pre-renderizado para evitar gradientes por frame.
     const glow = document.createElement('canvas');
@@ -62,6 +64,8 @@
 
       // Un subconjunto de estrellas brillantes forma constelaciones tenues.
       nodes = stars.filter((star) => star.depth > 0.72).slice(0, 24);
+      comets = [];
+      cometTimer = random(1.5, 4);
     }
 
     function resize() {
@@ -122,6 +126,75 @@
       }
     }
 
+    const cometPalette = [
+      { tail: '103, 232, 249' },
+      { tail: '196, 181, 253' },
+      { tail: '244, 114, 182' },
+    ];
+
+    function spawnComet() {
+      const speed = random(430, 780);
+      const angle = random(0.62, 0.82) * Math.PI;
+
+      comets.push({
+        x: random(width * 0.3, width * 1.12),
+        y: random(-height * 0.12, height * 0.22),
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 0,
+        maxLife: random(1, 1.7),
+        length: random(120, 240),
+        color: cometPalette[Math.floor(Math.random() * cometPalette.length)],
+      });
+    }
+
+    function drawComets(delta) {
+      if (!ctx) return;
+
+      for (let i = comets.length - 1; i >= 0; i -= 1) {
+        const comet = comets[i];
+        comet.life += delta;
+        comet.x += comet.vx * delta;
+        comet.y += comet.vy * delta;
+
+        if (comet.life >= comet.maxLife || comet.x < -350 || comet.y > height + 350) {
+          comets.splice(i, 1);
+          continue;
+        }
+
+        const speed = Math.hypot(comet.vx, comet.vy) || 1;
+        const tailX = comet.x - (comet.vx / speed) * comet.length;
+        const tailY = comet.y - (comet.vy / speed) * comet.length;
+        const progress = comet.life / comet.maxLife;
+        const fade = Math.sin(Math.PI * progress);
+
+        const gradient = ctx.createLinearGradient(comet.x, comet.y, tailX, tailY);
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${0.95 * fade})`);
+        gradient.addColorStop(0.18, `rgba(${comet.color.tail}, ${0.65 * fade})`);
+        gradient.addColorStop(1, `rgba(${comet.color.tail}, 0)`);
+
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(comet.x, comet.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${fade})`;
+        ctx.beginPath();
+        ctx.arc(comet.x, comet.y, 1.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        const glowSize = 28;
+        ctx.globalAlpha = 0.5 * fade;
+        ctx.drawImage(glow, comet.x - glowSize / 2, comet.y - glowSize / 2, glowSize, glowSize);
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
     function frame(now) {
       if (!ctx) return;
 
@@ -169,6 +242,14 @@
         ctx.arc(star.px, star.py, star.radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      cometTimer -= delta;
+      if (cometTimer <= 0) {
+        spawnComet();
+        cometTimer = random(4.5, 9);
+      }
+
+      drawComets(delta);
 
       ctx.globalAlpha = 1;
       raf = window.requestAnimationFrame(frame);

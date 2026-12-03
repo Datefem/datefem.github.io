@@ -23,22 +23,47 @@ const splitWords = (text: string) => {
 <BaseLayout title={site.title} description={site.description}>
   <Starfield />
 
-  <div class="scene" aria-hidden="true">
+  <div class="scene" id="scene" aria-hidden="true">
     <div class="aurora aurora--violet"></div>
     <div class="aurora aurora--cyan"></div>
     <div class="aurora aurora--pink"></div>
+
+    <div class="nebula nebula--one"></div>
+    <div class="nebula nebula--two"></div>
+
+    <div class="beam"></div>
     <div class="grid-floor"></div>
-    <div class="shooting-star shooting-star--one"></div>
-    <div class="shooting-star shooting-star--two"></div>
+
+    <div class="floating-layer floating-layer--far">
+      <span class="shape shape--ring shape--ring-a"></span>
+      <span class="shape shape--triangle"></span>
+      <span class="shape shape--cross shape--cross-a"></span>
+      <span class="sparkle sparkle-a"></span>
+      <span class="sparkle sparkle-b"></span>
+    </div>
+
+    <div class="floating-layer floating-layer--near">
+      <span class="bokeh bokeh--one"></span>
+      <span class="bokeh bokeh--two"></span>
+      <span class="bokeh bokeh--three"></span>
+      <span class="shape shape--ring shape--ring-b"></span>
+      <span class="shape shape--square"></span>
+      <span class="shape shape--cross shape--cross-b"></span>
+      <span class="sparkle sparkle-c"></span>
+      <span class="sparkle sparkle-d"></span>
+    </div>
+
+    <div class="scanlines"></div>
     <div class="noise"></div>
+    <div class="vignette"></div>
     <div class="cursor-glow" id="cursor-glow"></div>
   </div>
 
   <div class="page">
     <header class="topbar reveal" style="--d: 0.1s">
-      <a class="brand" href="/" aria-label="datefem, inicio">
+      <a class="brand" href="/" aria-label="datefem.com, inicio">
         <span class="brand__mark" aria-hidden="true">DF</span>
-        <span class="brand__name">datefem<span class="brand__dot">.</span>dev</span>
+        <span class="brand__name">datefem<span class="brand__dot">.</span>com</span>
       </a>
 
       <span class="status-pill">
@@ -210,6 +235,7 @@ const splitWords = (text: string) => {
     if (finePointer.matches && !reduceMotion.matches) {
       const glow = document.getElementById('cursor-glow');
       const orbital = document.getElementById('orbital');
+      const scene = document.getElementById('scene');
       let scheduled = false;
 
       window.addEventListener(
@@ -235,6 +261,11 @@ const splitWords = (text: string) => {
             if (orbital) {
               orbital.style.setProperty('--rx', `${((0.5 - ny) * 9).toFixed(2)}deg`);
               orbital.style.setProperty('--ry', `${((nx - 0.5) * 13).toFixed(2)}deg`);
+            }
+
+            if (scene) {
+              scene.style.setProperty('--px', (nx * 2 - 1).toFixed(3));
+              scene.style.setProperty('--py', (ny * 2 - 1).toFixed(3));
             }
           });
         },

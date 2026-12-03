@@ -136,6 +136,281 @@ a {
   animation: drift-c 31s ease-in-out infinite alternate;
 }
 
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(74px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.nebula--one {
+  top: 16%;
+  left: 38%;
+  width: 48vmax;
+  height: 48vmax;
+  background:
+    radial-gradient(circle at 32% 34%, rgba(56, 189, 248, 0.26), transparent 58%),
+    radial-gradient(circle at 68% 64%, rgba(168, 85, 247, 0.32), transparent 62%);
+  animation: drift-b 44s ease-in-out infinite alternate;
+}
+
+.nebula--two {
+  right: -4vmax;
+  bottom: -12vmax;
+  width: 42vmax;
+  height: 42vmax;
+  background:
+    radial-gradient(circle at 38% 40%, rgba(244, 114, 182, 0.24), transparent 60%),
+    radial-gradient(circle at 66% 58%, rgba(124, 58, 237, 0.3), transparent 64%);
+  animation: drift-c 52s ease-in-out infinite alternate;
+}
+
+.beam {
+  position: absolute;
+  top: -30%;
+  left: -40vmax;
+  width: 34vmax;
+  height: 160vh;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(167, 139, 250, 0.06) 42%,
+    rgba(103, 232, 249, 0.12) 50%,
+    rgba(167, 139, 250, 0.06) 58%,
+    transparent 100%
+  );
+  filter: blur(16px);
+  opacity: 0;
+  transform: rotate(16deg);
+  animation: beam-sweep 22s ease-in-out infinite;
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0 1px,
+    transparent 1px 4px
+  );
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, transparent 32%, rgba(2, 1, 8, 0.58) 100%);
+}
+
+.floating-layer {
+  position: absolute;
+  inset: -12%;
+  transform: translate3d(calc(var(--px, 0) * 12px), calc(var(--py, 0) * 12px), 0);
+  transition: transform 0.45s ease-out;
+  will-change: transform;
+}
+
+.floating-layer--near {
+  transform: translate3d(calc(var(--px, 0) * 26px), calc(var(--py, 0) * 26px), 0);
+}
+
+.shape {
+  position: absolute;
+  display: block;
+}
+
+.shape--ring {
+  width: 94px;
+  height: 94px;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.12), inset 0 0 20px rgba(139, 92, 246, 0.08);
+  animation: ring-float 19s ease-in-out infinite;
+}
+
+.shape--ring-a {
+  top: 19%;
+  left: 5%;
+}
+
+.shape--ring-b {
+  right: 3%;
+  bottom: 11%;
+  width: 142px;
+  height: 142px;
+  border-color: rgba(34, 211, 238, 0.18);
+  border-style: dashed;
+  animation-duration: 27s;
+  animation-direction: reverse;
+}
+
+.shape--triangle {
+  bottom: 19%;
+  left: 11%;
+  width: 0;
+  height: 0;
+  border-right: 26px solid transparent;
+  border-bottom: 44px solid rgba(34, 211, 238, 0.13);
+  border-left: 26px solid transparent;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.34));
+  animation: triangle-float 17s ease-in-out infinite;
+}
+
+.shape--square {
+  top: 21%;
+  right: 9%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(244, 114, 182, 0.24);
+  animation: square-spin 30s linear infinite;
+}
+
+.shape--cross {
+  width: 22px;
+  height: 22px;
+  opacity: 0.5;
+  animation: cross-twinkle 7s ease-in-out infinite;
+}
+
+.shape--cross::before,
+.shape--cross::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 999px;
+  background: rgba(196, 181, 253, 0.45);
+}
+
+.shape--cross::before {
+  width: 22px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.shape--cross::after {
+  width: 1px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+}
+
+.shape--cross-a {
+  top: 29%;
+  left: 41%;
+}
+
+.shape--cross-b {
+  right: 31%;
+  bottom: 26%;
+  animation-delay: -3s;
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.65),
+    rgba(167, 139, 250, 0.16) 46%,
+    transparent 72%
+  );
+  filter: blur(4px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  animation: bokeh-drift 21s ease-in-out infinite alternate;
+}
+
+.bokeh--one {
+  top: 31%;
+  left: 21%;
+  width: 18px;
+  height: 18px;
+}
+
+.bokeh--two {
+  top: 64%;
+  right: 17%;
+  width: 10px;
+  height: 10px;
+  animation-delay: -7s;
+}
+
+.bokeh--three {
+  bottom: 17%;
+  left: 33%;
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.55),
+    rgba(34, 211, 238, 0.18) 46%,
+    transparent 72%
+  );
+  animation-delay: -12s;
+}
+
+.sparkle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgba(196, 181, 253, 0.75);
+  animation: sparkle-twinkle 5.5s ease-in-out infinite;
+}
+
+.sparkle::before,
+.sparkle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+}
+
+.sparkle::before {
+  width: 20px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.sparkle::after {
+  width: 1px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+}
+
+.sparkle-a {
+  top: 15%;
+  left: 57%;
+  animation-delay: -0.6s;
+}
+
+.sparkle-b {
+  top: 47%;
+  left: 8%;
+  animation-delay: -2.2s;
+  animation-duration: 7s;
+}
+
+.sparkle-c {
+  right: 13%;
+  bottom: 21%;
+  animation-delay: -1.4s;
+  animation-duration: 6.4s;
+}
+
+.sparkle-d {
+  top: 71%;
+  left: 52%;
+  animation-delay: -3.8s;
+  animation-duration: 8s;
+}
+
 .grid-floor {
   position: absolute;
   right: -30%;
@@ -182,31 +457,6 @@ a {
 
 .cursor-glow.is-on {
   opacity: 1;
-}
-
-.shooting-star {
-  position: absolute;
-  top: 14%;
-  left: 76%;
-  width: 190px;
-  height: 1px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85));
-  opacity: 0;
-  transform: rotate(-32deg);
-  animation: shoot 11s ease-in infinite;
-}
-
-.shooting-star--one {
-  animation-delay: 2.5s;
-}
-
-.shooting-star--two {
-  top: 34%;
-  left: 30%;
-  width: 130px;
-  animation-duration: 14s;
-  animation-delay: 8s;
 }
 
 /* --------------------------------------------------------------------------
@@ -825,22 +1075,83 @@ a {
   }
 }
 
-@keyframes shoot {
-  0%,
-  72% {
+@keyframes beam-sweep {
+  0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.25);
+    transform: translate3d(0, 0, 0) rotate(16deg);
   }
-  74% {
-    opacity: 1;
+  12% {
+    opacity: 0.75;
   }
-  83% {
+  55% {
+    opacity: 0.5;
+  }
+  85% {
     opacity: 0;
-    transform: translate3d(-58vw, 40vh, 0) rotate(-32deg) scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: translate3d(-58vw, 40vh, 0) rotate(-32deg) scaleX(1);
+    transform: translate3d(170vw, 0, 0) rotate(16deg);
+  }
+}
+
+@keyframes ring-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(7px, -20px, 0) rotate(12deg);
+  }
+}
+
+@keyframes triangle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(-10px, -17px, 0) rotate(9deg);
+  }
+}
+
+@keyframes square-spin {
+  from {
+    transform: rotate(20deg);
+  }
+  to {
+    transform: rotate(380deg);
+  }
+}
+
+@keyframes cross-twinkle {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes bokeh-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(15px, -28px, 0) scale(1.18);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
   }
 }
 
@@ -956,6 +1267,14 @@ a {
   .cursor-glow {
     display: none;
   }
+
+  .shape--square,
+  .shape--ring-a,
+  .bokeh--one,
+  .nebula--two,
+  .beam {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -983,7 +1302,7 @@ a {
   }
 
   .cursor-glow,
-  .shooting-star {
+  .beam {
     display: none !important;
   }
 
