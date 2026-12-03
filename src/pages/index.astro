@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Starfield from '../components/Starfield.astro';
+import Petals from '../components/Petals.astro';
 import { site } from '../config';
 
 const titleTop = 'Estamos construyendo';
@@ -21,42 +21,83 @@ const splitWords = (text: string) => {
 ---
 
 <BaseLayout title={site.title} description={site.description}>
-  <Starfield />
+  <Petals />
 
-  <div class="scene" id="scene" aria-hidden="true">
-    <div class="aurora aurora--violet"></div>
-    <div class="aurora aurora--cyan"></div>
-    <div class="aurora aurora--pink"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="bloom bloom--rose"></div>
+    <div class="bloom bloom--sage"></div>
 
-    <div class="nebula nebula--one"></div>
-    <div class="nebula nebula--two"></div>
+    <div class="botanical botanical--left">
+      <svg viewBox="0 0 380 760" fill="none" focusable="false">
+        <defs>
+          <g id="blossom-left" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.55">
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(72)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(144)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(216)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(288)" />
+            <circle cx="0" cy="0" r="3.2" fill="currentColor" fill-opacity="0.55" stroke="none" />
+          </g>
+        </defs>
 
-    <div class="beam"></div>
-    <div class="grid-floor"></div>
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M50 760 C 88 650 52 556 108 462 C 156 382 124 292 176 198 C 196 160 206 128 202 96"
+            stroke-opacity="0.45"
+          />
+          <path d="M108 462 C 76 444 44 450 24 474 C 56 492 88 486 108 462 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M108 462 C 142 440 176 444 198 468 C 164 490 132 486 108 462 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M152 354 C 122 334 92 338 74 360 C 104 378 134 374 152 354 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M166 340 C 198 320 228 326 246 348 C 216 366 186 362 166 340 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M174 236 C 146 216 118 220 102 242 C 130 258 158 254 174 236 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M184 222 C 212 202 240 208 256 230 C 228 246 202 242 184 222 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
 
-    <div class="floating-layer floating-layer--far">
-      <span class="shape shape--ring shape--ring-a"></span>
-      <span class="shape shape--triangle"></span>
-      <span class="shape shape--cross shape--cross-a"></span>
-      <span class="sparkle sparkle-a"></span>
-      <span class="sparkle sparkle-b"></span>
+          <use href="#blossom-left" transform="translate(202 96) scale(1.5)" />
+          <use href="#blossom-left" transform="translate(176 198) scale(1) rotate(16)" />
+          <use href="#blossom-left" transform="translate(246 348) scale(0.8) rotate(-12)" />
+
+          <path d="M202 96 C 218 72 238 58 260 56" stroke-opacity="0.32" />
+          <circle cx="260" cy="56" r="2.4" fill="currentColor" fill-opacity="0.45" stroke="none" />
+        </g>
+      </svg>
     </div>
 
-    <div class="floating-layer floating-layer--near">
-      <span class="bokeh bokeh--one"></span>
-      <span class="bokeh bokeh--two"></span>
-      <span class="bokeh bokeh--three"></span>
-      <span class="shape shape--ring shape--ring-b"></span>
-      <span class="shape shape--square"></span>
-      <span class="shape shape--cross shape--cross-b"></span>
-      <span class="sparkle sparkle-c"></span>
-      <span class="sparkle sparkle-d"></span>
+    <div class="botanical botanical--right">
+      <svg viewBox="0 0 320 440" fill="none" focusable="false">
+        <defs>
+          <g id="blossom-right" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-opacity="0.55">
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(72)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(144)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(216)" />
+            <ellipse cx="0" cy="-10" rx="5.5" ry="10" transform="rotate(288)" />
+            <circle cx="0" cy="0" r="3.2" fill="currentColor" fill-opacity="0.55" stroke="none" />
+          </g>
+        </defs>
+
+        <g stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M258 0 C 244 58 272 104 238 156 C 206 204 222 260 190 310 C 170 340 160 374 164 410"
+            stroke-opacity="0.45"
+          />
+          <path d="M238 156 C 210 140 184 146 168 166 C 194 182 220 178 238 156 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M238 156 C 268 142 294 148 312 168 C 286 184 258 180 238 156 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M206 270 C 180 254 154 260 138 280 C 164 296 192 292 206 270 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M190 310 C 218 294 242 300 258 320 C 232 336 206 332 190 310 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+          <path d="M172 370 C 148 356 126 360 112 378 C 134 394 158 390 172 370 Z" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.28" />
+
+          <use href="#blossom-right" transform="translate(164 410) scale(1.3)" />
+          <use href="#blossom-right" transform="translate(238 156) scale(1) rotate(12)" />
+          <use href="#blossom-right" transform="translate(190 310) scale(0.72) rotate(-8)" />
+
+          <path d="M164 410 C 150 424 138 434 120 438" stroke-opacity="0.32" />
+          <circle cx="120" cy="438" r="2.2" fill="currentColor" fill-opacity="0.45" stroke="none" />
+        </g>
+      </svg>
     </div>
 
-    <div class="scanlines"></div>
     <div class="noise"></div>
     <div class="vignette"></div>
-    <div class="cursor-glow" id="cursor-glow"></div>
   </div>
 
   <div class="page">
@@ -75,7 +116,7 @@ const splitWords = (text: string) => {
     <main class="hero" id="main">
       <section class="hero__copy">
         <p class="eyebrow reveal" style="--d: 0.2s">
-          <span>Proyecto en órbita</span>
+          <span>En floración</span>
         </p>
 
         <h1 class="hero__title" aria-label={`${titleTop} ${titleBottom}.`}>
@@ -106,179 +147,24 @@ const splitWords = (text: string) => {
           </span>
         </h1>
 
-        <p class="hero__lede reveal" style="--d: 1s">
-          Un nuevo universo digital está tomando forma. Estamos puliendo cada detalle
-          —<span class="highlight">luz, ritmo y código</span>— para que la experiencia sea
-          inolvidable. Vuelve pronto: esto recién comienza.
+        <p class="hero__lede reveal" style="--d: 0.9s">
+          Un nuevo universo digital está tomando forma.
         </p>
 
-        <div class="hero__actions reveal" style="--d: 1.15s">
+        <div class="hero__actions reveal" style="--d: 1.05s">
           <a class="btn btn--primary" href={`mailto:${site.email}`}>
-            <span>Hablemos</span>
+            <span>Contacto</span>
             <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h9.5M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-
-          <a class="btn btn--ghost" href={site.githubUrl} target="_blank" rel="noopener noreferrer">
-            <svg class="btn__icon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.73.5.75 5.48.75 11.75c0 4.97 3.22 9.18 7.69 10.67.56.1.77-.24.77-.54 0-.27-.01-1.17-.02-2.12-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15.9-.25 1.86-.38 2.82-.38.96 0 1.92.13 2.82.38 2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.29-5.15 5.56.4.35.76 1.03.76 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.78.54a11.26 11.26 0 0 0 7.68-10.67C23.25 5.48 18.27.5 12 .5Z" />
-            </svg>
-            <span>GitHub</span>
-          </a>
-        </div>
-
-        <div class="mission reveal" style="--d: 1.3s">
-          <div class="mission__head">
-            <span>Estado de la misión</span>
-            <span class="mission__phase">{site.phase} · {site.progress}%</span>
-          </div>
-
-          <div
-            class="mission__track"
-            role="progressbar"
-            aria-label="Progreso de construcción del sitio"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow={site.progress}
-          >
-            <span style={`--p: ${site.progress}%`} aria-hidden="true"></span>
-          </div>
-
-          <ul class="mission__steps">
-            <li class="is-done">Concepto</li>
-            <li class="is-active">Desarrollo</li>
-            <li>Lanzamiento</li>
-          </ul>
         </div>
       </section>
-
-      <div class="hero__visual reveal" style="--d: 0.55s">
-        <div class="orbital" id="orbital">
-          <svg class="orbital__svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="core-gradient" cx="35%" cy="28%" r="78%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="16%" stop-color="#ede9fe" />
-                <stop offset="42%" stop-color="#a78bfa" />
-                <stop offset="72%" stop-color="#6d28d9" />
-                <stop offset="100%" stop-color="#1e1b4b" />
-              </radialGradient>
-              <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
-                <stop offset="32%" stop-color="#22d3ee" stop-opacity="0.75" />
-                <stop offset="66%" stop-color="#c4b5fd" stop-opacity="0.8" />
-                <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
-              </linearGradient>
-              <filter id="core-blur" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="22" />
-              </filter>
-              <filter id="core-glow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="7" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            <circle cx="260" cy="260" r="244" fill="none" stroke="rgba(255,255,255,0.06)" />
-            <circle cx="260" cy="260" r="212" fill="none" stroke="rgba(255,255,255,0.14)" stroke-dasharray="1 10" />
-
-            <g class="orbit orbit--a">
-              <ellipse cx="260" cy="260" rx="228" ry="86" fill="none" stroke="url(#ring-gradient)" stroke-width="1.4" transform="rotate(-24 260 260)" />
-            </g>
-
-            <g class="orbit orbit--b">
-              <ellipse cx="260" cy="260" rx="214" ry="112" fill="none" stroke="rgba(196,181,253,0.28)" stroke-width="1" stroke-dasharray="3 9" transform="rotate(42 260 260)" />
-            </g>
-
-            <g class="orbit orbit--c">
-              <circle cx="260" cy="260" r="168" fill="none" stroke="rgba(34,211,238,0.22)" stroke-width="1" stroke-dasharray="26 34" />
-            </g>
-
-            <g class="satellite">
-              <circle cx="260" cy="30" r="4.5" fill="#a5f3fc" filter="url(#core-glow)" />
-              <circle cx="260" cy="30" r="13" fill="#22d3ee" opacity="0.16" />
-            </g>
-
-            <circle cx="260" cy="260" r="112" fill="url(#core-gradient)" opacity="0.3" filter="url(#core-blur)" />
-            <circle cx="260" cy="260" r="55" fill="none" stroke="rgba(196,181,253,0.22)" stroke-dasharray="2 7" class="scan" />
-
-            <g class="core-orb">
-              <circle cx="260" cy="260" r="60" fill="url(#core-gradient)" />
-              <ellipse cx="242" cy="238" rx="19" ry="11" fill="#ffffff" opacity="0.55" transform="rotate(-32 242 238)" />
-            </g>
-
-            <circle cx="103" cy="151" r="2.4" fill="#f0abfc" opacity="0.8" />
-            <circle cx="424" cy="365" r="2" fill="#67e8f9" opacity="0.8" />
-            <circle cx="392" cy="116" r="1.6" fill="#ffffff" opacity="0.7" />
-          </svg>
-
-          <span class="tag tag--one"><span class="tag__dot tag__dot--cyan" aria-hidden="true"></span>Motion / UI</span>
-          <span class="tag tag--two"><span class="tag__dot tag__dot--pink" aria-hidden="true"></span>En órbita</span>
-        </div>
-      </div>
     </main>
 
-    <footer class="footer reveal" style="--d: 1.5s">
-      <span>© {year} datefem</span>
-      <span class="footer__middle">Hecho con polvo de estrellas</span>
-      <a href={site.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <footer class="footer reveal" style="--d: 1.2s">
+      <span>© {year} {site.name}</span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
     </footer>
   </div>
-
-  <script>
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(pointer: fine)');
-
-    if (finePointer.matches && !reduceMotion.matches) {
-      const glow = document.getElementById('cursor-glow');
-      const orbital = document.getElementById('orbital');
-      const scene = document.getElementById('scene');
-      let scheduled = false;
-
-      window.addEventListener(
-        'pointermove',
-        (event) => {
-          if (scheduled) return;
-          scheduled = true;
-
-          window.requestAnimationFrame(() => {
-            scheduled = false;
-
-            const x = event.clientX;
-            const y = event.clientY;
-            const nx = x / window.innerWidth;
-            const ny = y / window.innerHeight;
-
-            if (glow) {
-              glow.style.setProperty('--mx', `${x}px`);
-              glow.style.setProperty('--my', `${y}px`);
-              glow.classList.add('is-on');
-            }
-
-            if (orbital) {
-              orbital.style.setProperty('--rx', `${((0.5 - ny) * 9).toFixed(2)}deg`);
-              orbital.style.setProperty('--ry', `${((nx - 0.5) * 13).toFixed(2)}deg`);
-            }
-
-            if (scene) {
-              scene.style.setProperty('--px', (nx * 2 - 1).toFixed(3));
-              scene.style.setProperty('--py', (ny * 2 - 1).toFixed(3));
-            }
-          });
-        },
-        { passive: true },
-      );
-
-      document.addEventListener(
-        'pointerleave',
-        () => {
-          glow?.classList.remove('is-on');
-        },
-        { passive: true },
-      );
-    }
-  </script>
 </BaseLayout>

@@ -1,8 +1,8 @@
 # datefem.github.io
 
-Sitio personal de **Datefem**, por ahora una experiencia inmersiva de **“En construcción”** hecha con [Astro](https://astro.build).
+Sitio personal de **Datefem**, por ahora una experiencia sutil de **“En construcción”** hecha con [Astro](https://astro.build).
 
-Universo oscuro con auroras, campo de estrellas animado en canvas, constelaciones, destellos, visual orbital y microinteracciones que responden al cursor. Todo sin librerías de animación externas.
+Fondo botánico con pétalos flotantes en canvas, ramas y flores lineales que se mecen lentamente, y una sola frase. Todo sin librerías de animación externas.
 
 ## Requisitos
 
@@ -29,10 +29,10 @@ El sitio estático se genera en `dist/`.
 
 ## Personalización
 
-- `src/config.ts`: título, descripción, email de contacto, GitHub, fase y porcentaje de progreso.
-- `src/pages/index.astro`: textos y estructura de la página.
+- `src/config.ts`: título, descripción y email de contacto.
+- `src/pages/index.astro`: textos, ramas y flores decorativas.
 - `src/styles/global.css`: colores, tipografía, animaciones y responsive.
-- `src/components/Starfield.astro`: partículas, parallax y constelaciones del canvas.
+- `src/components/Petals.astro`: pétalos flotantes y versión estática del canvas.
 - `public/favicon.svg`: ícono del sitio.
 
 ## Estructura
@@ -42,7 +42,7 @@ El sitio estático se genera en `dist/`.
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   └── Starfield.astro
+│   │   └── Petals.astro
 │   ├── layouts/
 │   │   └── BaseLayout.astro
 │   ├── pages/
@@ -59,7 +59,7 @@ El sitio estático se genera en `dist/`.
 
 - Respeta `prefers-reduced-motion`: las animaciones se detienen y el canvas dibuja una versión estática.
 - Contraste alto y jerarquía legible sobre los efectos de fondo.
-- Canvas con `devicePixelRatio` limitado a 2 y cantidad de partículas ajustada al tamaño de pantalla.
+- Canvas con `devicePixelRatio` limitado a 2 y cantidad de pétalos ajustada al tamaño de pantalla.
 - Sin fuentes ni scripts de terceros.
 
 ## Despliegue

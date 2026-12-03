@@ -1,0 +1,182 @@
+---
+// Pétalos flotantes en canvas: deriva lenta, giro suave y una versión
+// estática para prefers-reduced-motion. Sin dependencias externas.
+---
+
+<canvas id="petals" class="petal-field" aria-hidden="true"></canvas>
+
+<script>
+  const canvas = document.getElementById('petals');
+
+  if (canvas instanceof HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const palette = [
+      'rgba(238, 188, 196, 1)',
+      'rgba(247, 240, 226, 1)',
+      'rgba(194, 211, 183, 1)',
+      'rgba(227, 207, 162, 1)',
+    ];
+
+    let petals = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let raf = 0;
+    let lastTime = 0;
+    let lastWidth = 0;
+
+    const random = (min, max) => min + Math.random() * (max - min);
+
+    function buildPetals() {
+      const count = width < 640 ? 10 : Math.round(Math.min(24, Math.max(16, width / 70)));
+
+      petals = Array.from({ length: count }, () => {
+        const depth = Math.random();
+
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 5 + depth * 9,
+          rotation: Math.random() * Math.PI * 2,
+          spin: random(-0.3, 0.3),
+          vy: random(8, 20) * (0.6 + depth),
+          sway: random(8, 26),
+          swaySpeed: random(0.15, 0.5),
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.16 + depth * 0.3,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        };
+      });
+    }
+
+    function drawPetal(petal, alpha) {
+      if (!ctx) return;
+
+      ctx.save();
+      ctx.translate(petal.x, petal.y);
+      ctx.rotate(petal.rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = petal.color;
+
+      ctx.beginPath();
+      ctx.moveTo(0, -petal.size);
+      ctx.bezierCurveTo(
+        petal.size * 0.78,
+        -petal.size * 0.42,
+        petal.size * 0.56,
+        petal.size * 0.66,
+        0,
+        petal.size * 0.86,
+      );
+      ctx.bezierCurveTo(
+        -petal.size * 0.56,
+        petal.size * 0.66,
+        -petal.size * 0.78,
+        -petal.size * 0.42,
+        0,
+        -petal.size,
+      );
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.globalAlpha = alpha * 0.35;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0, -petal.size * 0.62);
+      ctx.quadraticCurveTo(petal.size * 0.16, 0, 0, petal.size * 0.58);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (width !== lastWidth || petals.length === 0) {
+        lastWidth = width;
+        buildPetals();
+      }
+
+      if (reduceMotion.matches) {
+        drawStatic();
+      }
+    }
+
+    function drawStatic() {
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (const petal of petals) {
+        drawPetal(petal, petal.alpha);
+      }
+
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(now) {
+      if (!ctx) return;
+
+      const delta = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (const petal of petals) {
+        petal.y += petal.vy * delta;
+        petal.x += Math.sin((now / 1000) * petal.swaySpeed + petal.phase) * petal.sway * delta;
+        petal.rotation += petal.spin * delta;
+
+        if (petal.y > height + 30) {
+          petal.y = -30;
+          petal.x = Math.random() * width;
+        }
+        if (petal.x < -40) petal.x = width + 40;
+        if (petal.x > width + 40) petal.x = -40;
+
+        const breathe = 0.85 + 0.15 * Math.sin(now * 0.0004 + petal.phase);
+        drawPetal(petal, petal.alpha * breathe);
+      }
+
+      ctx.globalAlpha = 1;
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function start() {
+      window.cancelAnimationFrame(raf);
+      lastTime = performance.now();
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    function syncMotionPreference() {
+      if (reduceMotion.matches) {
+        stop();
+        drawStatic();
+      } else {
+        start();
+      }
+    }
+
+    resize();
+    syncMotionPreference();
+
+    window.addEventListener('resize', resize, { passive: true });
+    reduceMotion.addEventListener('change', syncMotionPreference);
+  }
+</script>

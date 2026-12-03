@@ -8,7 +8,4 @@ export const site = {
   description:
     'Un nuevo universo digital está tomando forma. Sitio en construcción: vuelve pronto para descubrir lo que estamos creando.',
   email: 'contacto@datefem.com',
-  githubUrl: 'https://github.com/Datefem',
-  phase: 'Fase 02 · Desarrollo',
-  progress: 68,
 } as const;
